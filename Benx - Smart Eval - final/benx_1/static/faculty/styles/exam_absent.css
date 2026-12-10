@@ -1,0 +1,293 @@
+/*Content style - Start*/
+  
+  
+.dashboard{
+   margin-left: 4%;
+}
+body{
+    color: #1a202c;
+    text-align: left;
+    background-color: #CFCFDE ; 
+}
+
+.gutters-sm {
+    margin-right: -8px;
+    margin-left: -8px;
+}
+
+.gutters-sm>.col, .gutters-sm>[class*=col-] {
+    padding-right: 8px;
+    padding-left: 8px;
+}
+.mb-3, .my-3 {
+    margin-bottom: 1rem!important;
+}
+
+.bg-gray-300 {
+    background-color: #e2e8f0;
+}
+.h-100 {
+    height: 100%!important;
+}
+.shadow-none {
+    box-shadow: none!important;
+}
+
+
+
+.box{
+    width: calc(100% - 250px);
+    max-height: auto;
+    min-height: 85vh ;
+    background-color: #303775;
+    color: white;
+    border-radius: 20px;
+    margin-top: 5vh;
+    width: 95%;
+
+}
+
+.box h1{
+    margin-bottom: 7vh;
+}
+
+
+.box button{
+    width: 250px;
+    height: 40px;
+    border-radius: 10px;
+    border-style: hidden;
+    background-color: green;
+    color: white;
+    margin-bottom: 10vh;
+}
+
+.box button:hover{
+    background-color: rgb(0, 190, 0);
+}
+
+button a{
+    color: white;
+}
+button a:hover{
+    color: white;
+    text-decoration: none;
+}
+
+
+
+.button{
+    display: flex;
+    flex-direction: row;
+}
+ .go-back{
+    margin-left: 0.5vh;
+}
+.yet a{
+    text-decoration: none;
+}
+
+
+  .section {
+    padding: 5px;
+    margin-bottom: 10px;
+    border: 1px solid #ccc;
+  }
+
+  @media (max-width:450px){
+   
+    .dashboard .top .logo{
+        width: 120px;
+        height: 30px;
+    } 
+  }
+
+  
+@media (max-width:1000px){
+    
+    .box .content{
+        margin-left: -5%;
+    }
+    .content h1{
+        font-size: 35px;
+    }
+    .content form label{
+        font-size: 20px;
+    }
+    .content form .section{
+        width: 220px;
+        height: 40px;
+    }
+    
+    .content .button{
+        margin-left: 15%;
+    }
+ 
+}
+
+@media (max-width:600px){
+   
+    .box .content{
+       margin-left: -19%;
+    }
+    .content h1{
+        font-size: 30px;
+        margin-bottom: 7vh;
+    }
+    .content form label{
+        font-size: 15px;
+    }
+    .content form .section{
+        width: 210px;
+        height: 30px;
+       
+    }
+    .content p{
+        font-size: 18px;
+    }
+    .content .button{
+       margin-left: 15%;
+    }
+}
+
+
+
+  /*Content style - End*/
+  
+
+
+  /* Table Content - Start*/
+
+  .content{
+    position: relative;
+    left: 10%;
+    top: 5vh;
+}
+.inner-content{
+    width: 80%;
+    margin-top: -1vh;
+    background-color: #CFCFDE;
+}
+
+table {
+    width: 95%;
+    font-size: 25px;
+    color: #000;
+  }
+
+    [data-sort]:hover {
+        cursor: pointer;
+    }
+
+    [data-dir="asc"]:after {
+        content: ' ↗';
+    }
+
+    [data-dir="desc"]:after {
+        content: ' ↘';
+    }
+    tbody{
+        text-align: center;
+    }
+    thead{
+        text-align: center;
+        background-color: #505050;
+        color: white;
+    }
+    
+
+  @media (max-width:1200px){
+    table{
+        font-size: 20px;
+    }
+    .button{
+        display: flex;
+        flex-direction: column;
+    }
+    .button .go-back{
+        margin-left: 30%;
+    }
+  }
+  @media (max-width:1050px){
+    table{
+        font-size: 17px;
+    }
+   
+    .button{
+        margin-left: -20vh;
+    }
+    .button .row2{
+        margin-left: -20vh;
+    }
+    .content .button{
+        margin-left: 15%;
+    }
+  
+  }
+  @media (max-width:800px){
+    table{
+        font-size: 13px;
+    }
+    .button{
+        font-size: 12px;
+    }
+    .button .download,.button .reload,.button .go-back{
+        width: 150px;
+        height: 4vh;
+    }
+    .button .row1{
+        margin-left: 10vw;
+    }
+  
+    
+   
+  }
+  @media (max-width:600px){
+    table{
+        font-size: 10px;
+    }
+    .inner-content{
+       margin-left: 10%;
+        border-radius: 10px;
+    }
+    .content h1{
+        margin-left: 10%;
+    }
+   
+    .box{
+        min-height: 85vh;
+    }
+ 
+  }
+  @media (max-width:450px){
+    .button .download,.button .reload,.button .go-back{
+        width: 100px;
+        height: 3vh;
+        font-size: 8px;
+    }
+    .button .row1{
+        margin-left: 20vh;
+    }
+    .button .row2{
+        margin-left: 10vh;
+    }
+  }
+
+  @media(max-width:390px){
+    table{
+        font-size: 7px;
+    }
+    .button .download,.button .reload,.button .go-back{
+        width: 100px;
+        height: 3vh;
+        font-size: 8px;
+    }
+    .button .row1{
+        margin-left: 12vh;
+    }
+    .button .row2{
+        margin-left: -5vh;
+    }
+  }
+
+  /* Table Content - End*/

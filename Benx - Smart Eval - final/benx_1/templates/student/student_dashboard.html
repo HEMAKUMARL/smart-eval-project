@@ -1,0 +1,135 @@
+{% extends "student/base.html" %}
+
+{% block title %} {{ student_info.register_number }} -  {{ student_info.name.title() }} - Dashboard {% endblock title %}
+
+{% block styles %}
+<link rel="stylesheet" href="{{url_for('static', filename='student/styles/student_dashboard.css')}}">
+
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css"
+  integrity="sha512-DTOQO9RWCH3ppGqcWaEA1BIZOC6xxalwEsw9c2QQeAIftl+Vegovlnee1c9QX4TctnWMn13TZye+giMm8e2LwA=="
+  crossorigin="anonymous" referrerpolicy="no-referrer" />
+
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@4.6.2/dist/css/bootstrap.min.css">
+<style>
+  /* Override SweetAlert default styles */
+  .swal2-popup {
+      width: 400px !important; /* Set your desired width */
+      height: 40vh !important; /* Optionally, set the height */
+      font-size: 1.5rem !important;
+  }
+  .email_id{
+    display: inline-block;
+    font-size: 16px !important; /* Default font size */
+    word-break: break-all;
+  }
+
+  @media (max-width:1200px){
+    .swal2-popup{
+      height: 45vh !important;
+    }
+  }
+
+  @media (max-width:365px){
+    .swal2-popup{
+      height: 50vh !important;
+    }
+    .email-id {
+        font-size: 12px !important; /* Adjust font size for smaller screens */
+    }
+  }
+  </style>
+{% endblock styles %}
+
+{% block content %}
+<div class="body-content">
+  <div class="box1">
+    <h1>Hello, {{ student_info.name.title().split()[0].replace("."," ") }}</h1>
+    <h2>Welcome to out online Platform! We're excited to have you here and help you achieve your goals.
+      Good Luck with your exam.
+    </h2>
+  </div>
+
+
+  <div class="inner-bodyContent">
+    <div class="box2">
+      {% if is_exam %}
+        {% if already_attended %}
+          <h1 style="color: #fff; font-size:3rem">You currently dont have any exam!</h1>
+          <h1 style="color: #fff; font-size:3rem"> Please reload to check</h1>
+          <div class="inner-content">
+            <a><i class="fa-regular fa-clipboard"></i></a>
+          </div>
+        {% else %}
+          <h1 style="color: #fff; font-size: calc(4 * ((1vmax + 1vmin) / 2));">{{ faculty_name.title() }} {{ exam_title }} Exam</h1> 
+          <span class="btn_south-face">
+            <form class="start_form" action="{{ url_for('student.exam_instruction') }}" method="post">
+              <button type="submit" class="btn-3d">
+                <p style="font-size:4vmin" class='btn-text'>Start Exam</p>
+              </button>
+            </form>
+          </span>
+
+          <h3 class="note" style="color: white;">NOTE : "Once you start the exam, only one attempt is permitted."</h3>
+
+        {% endif %}
+      {% else %}
+          <h1 style="color: #fff; font-size:5rem">You currently dont have any exam!</h1>
+          <h1 style="color: #fff; font-size:5rem"> Please reload to check</h1>
+          <div class="inner-content">
+            <a><i class="fa-regular fa-clipboard"></i></a>
+          </div>
+      {% endif %}
+
+      
+    </div>
+
+    <div class="box3">
+      <h1>Personal Details</h1>
+      <img src="{{url_for('static', filename='student/images/profile.jpg.png')}}" alt="profile"
+        style="width: 150px; height: 150px;">
+      
+      <div class="details">
+        <h2>Name : <span> {{ student_info.name }}</span></h2>
+        <h2>Reg no : <span> {{ student_info.register_number }}</span></h2>
+        <h2>Mail id : <span class="email_id">{{ student_info.mail }}</span></h2>
+        <h2>Section : <span>{{ student_info.section }}</span></h2>
+        <h2>Department : <span>{{ student_info.department }}</span></h2>
+        <h2>Year : <span>{{ student_info.year }}nd</span></h2>
+      </div>
+     
+    </div>
+  </div>
+
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/jquery@3.7.1/dist/jquery.slim.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/popper.js@1.16.1/dist/umd/popper.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@4.6.2/dist/js/bootstrap.bundle.min.js"></script>
+
+
+<script>
+  // exam button 
+  const southFace = document.querySelector('.btn_south-face');
+  const buttonText = document.querySelector('.btn-text');
+  const button = document.querySelector('.btn-3d');
+
+  const pinkShadow = '#B2BAFF';
+
+  buttonText.style.textShadow = makeShadow(70, pinkShadow);
+
+  function makeShadow(shadowLength, color) {
+    let textShadow = '';
+
+    for (let i = 1; i < shadowLength; i++) {
+      textShadow += `${-i * 1.1}px ${i}px ${i * 0.1}px ${color}`;
+      if (i != shadowLength - 1) {
+        textShadow += ', ';
+      }
+    }
+
+    return textShadow;
+  }
+
+</script>
+
+{% endblock content %}
